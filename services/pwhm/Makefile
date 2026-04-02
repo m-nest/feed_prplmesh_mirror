@@ -6,9 +6,11 @@ PKG_NAME:=pwhm
 PKG_VERSION:=v7.26.0
 SHORT_DESCRIPTION:=prplMesh WHM
 
-PKG_SOURCE:=pwhm-v7.26.0.tar.gz
-PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/pwhm/plugins/pwhm/-/archive/v7.26.0
-PKG_HASH:=a2b5eb7cf7d107678be902bdfe7446a1f6e1c1d1d1616e11923081daab14cf76
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/pwhm/plugins/pwhm.git
+PKG_SOURCE_VERSION:=c51d2d92ee56d1b307c232a3c1954d782e55dfe0
+PKG_HASH=skip
+PKG_MIRROR_HASH=skip
 PKG_BUILD_DIR:=$(BUILD_DIR)/pwhm-v7.26.0
 PKG_MAINTAINER:=Soft At Home <support.opensource@softathome.com>
 PKG_LICENSE:=BSD-2-Clause-Patent
