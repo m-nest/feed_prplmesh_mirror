@@ -4,16 +4,17 @@ PKG_NAME:=prplmesh
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_VERSION:=84138e0ff0ffac63c1fbe59ad241ae010dc915b7
+PKG_SOURCE_VERSION:=feature/PPM-3970-implement-ieee1905-model
 PKG_SOURCE_URL:=https://gitlab.com/prpl-foundation/prplmesh/prplMesh.git
-PKG_MIRROR_HASH:=1c27da039d060a7b29f1866229face5103d490cc14a713fe4b119f2416927329
-PKG_SOURCE_DATE:=2026-03-26
+PKG_MIRROR_HASH:=skip
+PKG_VERSION:=PPM-3970-implement-ieee1905-model
+PKG_SOURCE_DATE:=2026-03-31
 PKG_MAINTAINER:=Cihangir Odabas <cihangir.odabas@prplfoundation.org>
 PKG_LICENSE:=BSD-2-Clause-Patent
 PKG_LICENSE_FILES:=LICENSE
 
 PRPLMESH_VERSION:=$(subst -,.,$(PKG_SOURCE_DATE))
-PRPLMESH_REVISION:=$(PKG_SOURCE_VERSION)
+PRPLMESH_REVISION:=$(PKG_VERSION)
 
 PKG_BUILD_PARALLEL:=1
 PKG_CONFIG_DEPENDS:= \
@@ -182,6 +183,7 @@ endif
 	if [ "$(CONFIG_PACKAGE_prplmesh-dm-mapper)" != "y" ]; then \
 		$(CP) $(PKG_INSTALL_DIR)/opt/prplmesh/config/controller/odl/01_device-wifi_prplmesh_mapping.odl $(1)/etc/amx/tr181-device/extensions/; \
 	fi
+	$(CP) $(PKG_INSTALL_DIR)/opt/prplmesh/config/controller/odl/01_device-ieee1905_prplmesh_mapping.odl $(1)/etc/amx/tr181-device/extensions/
 endef
 
 define Package/prplmesh-unit-tests/install
